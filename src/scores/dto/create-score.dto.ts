@@ -1,6 +1,5 @@
 export class CreateScoreDto {
   player_id: number;
-  name: string;
   score: number;
-  time: string;
+  // user_id will be set from the authenticated user
 }

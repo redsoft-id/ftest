@@ -5,6 +5,7 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { ScoresModule } from './scores/scores.module';
 import { PlayersModule } from './players/players.module';
+import { AuthModule } from './auth/auth.module';
 
 @Module({
   imports: [
@@ -20,6 +21,7 @@ import { PlayersModule } from './players/players.module';
       // logging: true, // enable SQL logging to diagnose schema sync issues
     }),
     ScoresModule,
+    AuthModule,
     PlayersModule,
   ],
   controllers: [AppController],
