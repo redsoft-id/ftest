@@ -1,0 +1,8 @@
+# Generate token
+$token = node -e "const jwt = require('jsonwebtoken'); console.log(jwt.sign({ sub: 1, username: 'testuser' }, 'test-secret-key', { expiresIn: '24h' }));"
+
+# Call the endpoint
+curl -X POST http://localhost:3000/scores `
+  -H "Authorization: Bearer $token" `
+  -H "Content-Type: application/json" `
+  -d '{"player_id":1,"score":100}'
