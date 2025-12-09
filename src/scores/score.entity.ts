@@ -1,4 +1,11 @@
-import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  ManyToOne,
+  JoinColumn,
+} from 'typeorm';
+import { Player } from '../players/player.entity';
 
 @Entity('scores')
 export class Score {
@@ -8,8 +15,9 @@ export class Score {
   @Column({ type: 'integer' })
   player_id: number;
 
-  @Column({ type: 'text' })
-  name: string;
+  @ManyToOne(() => Player, { eager: true })
+  @JoinColumn({ name: 'player_id' })
+  player: Player;
 
   @Column({ type: 'integer' })
   score: number;

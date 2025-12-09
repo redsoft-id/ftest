@@ -22,4 +22,16 @@ export class ScoresService {
   findAll() {
     return this.scoresRepository.find();
   }
+
+  topScores(limit: number = 10) {
+    return this.scoresRepository
+      .createQueryBuilder('score')
+      .select('score.player_id', 'player_id')
+      .addSelect('player.name', 'name')
+      .addSelect('score.score', 'score')
+      .leftJoin('score.player', 'player')
+      .orderBy('score.score', 'DESC')
+      .limit(limit)
+      .getRawMany();
+  }
 }

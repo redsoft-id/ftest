@@ -15,4 +15,9 @@ export class ScoresController {
   findAll() {
     return this.scoresService.findAll();
   }
+
+  @Get('leaderboard')
+  topScores() {
+    return this.scoresService.topScores(10);
+  }
 }
